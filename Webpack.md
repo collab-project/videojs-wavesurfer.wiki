@@ -1,0 +1,148 @@
+Webpack
+=======
+
+This document describes how to setup webpack with videojs-wavesurfer.
+
+Setup
+-----
+
+Let's create a simple project in a directory (`/tmp/webpack-test` in this case):
+
+```
+cd /tmp
+mkdir webpack-test
+cd webpack-test
+```
+
+Now install `webpack` and `videojs-wavesurfer` using npm:
+```
+npm install -D webpack webpack-dev-server webpack-cli
+npm install videojs-wavesurfer
+```
+
+Webpack config
+--------------
+
+Create the webpack config file called `webpack.config.js`:
+
+```javascript
+const path = require('path');
+const webpack = require('webpack');
+
+module.exports = {
+    context: path.resolve(__dirname, 'src'),
+    entry: {
+        app: './app.js'
+    },
+    output: {
+        path: path.resolve(__dirname, 'dist'),
+        filename: '[name].bundle.js',
+        publicPath: '/dist'
+    },
+    devServer: {
+        contentBase: path.resolve(__dirname),
+        watchContentBase: true
+    },
+    resolve: {
+        alias: {
+            videojs: 'video.js',
+            WaveSurfer: 'wavesurfer.js'
+        }
+    },
+    plugins: [
+        new webpack.ProvidePlugin({
+            videojs: 'video.js/dist/video.cjs.js'
+        })
+    ]
+};
+```
+
+Sample project
+--------------
+
+Create the `src` directory:
+```
+mkdir src
+```
+
+And create `src/index.html` containing:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+      <meta charset="utf-8">
+      <title>Webpack example</title>
+      <link href="/node_modules/video.js/dist/video-js.min.css" rel="stylesheet">
+      <link href="/node_modules/videojs-wavesurfer/dist/css/videojs.wavesurfer.css" rel="stylesheet">
+
+      <script src="/dist/app.bundle.js" type="text/javascript"></script>
+
+      <style>
+      /* change player background color */
+      #myAudio {
+          background-color: #1a535c;
+      }
+      </style>
+  </head>
+
+  <body>
+    <audio id="myAudio" class="video-js vjs-default-skin"></audio>
+  </body>
+
+</html>
+```
+
+Next create `src/app.js`:
+
+```javascript
+import videojs from 'video.js';
+import WaveSurfer from 'wavesurfer.js';
+
+// register plugin
+import Wavesurfer from '../node_modules/videojs-wavesurfer/dist/videojs.wavesurfer.js';
+
+var player;
+const vidId = 'myAudio';
+const playerOptions = {
+    controls: true,
+    autoplay: true,
+    fluid: false,
+    loop: false,
+    width: 600,
+    height: 300,
+    plugins: {
+        // enable videojs-wavesurfer plugin
+        wavesurfer: {
+            src: '/hal.wav',
+            msDisplayMax: 10,
+            debug: true,
+            waveColor: 'grey',
+            progressColor: 'black',
+            cursorColor: 'black',
+            hideScrollbar: true
+        }
+    }
+};
+
+// wait till DOM is ready
+document.addEventListener('DOMContentLoaded', function() {
+    // create player
+    player = videojs(vidId, playerOptions, function() {
+        console.log('player ready! id:', vidId);
+    });
+});
+```
+
+Run example
+-----------
+
+Download an example media file from https://github.com/collab-project/videojs-wavesurfer/raw/master/examples/media/hal.wav
+
+Start the webpack-dev-server:
+
+```
+./node_modules/.bin/webpack-dev-server --mode=development
+```
+
+And open http://localhost:8080/src/index.html in a browser.
