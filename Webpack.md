@@ -117,7 +117,7 @@ const playerOptions = {
             src: '/hal.wav',
             msDisplayMax: 10,
             debug: true,
-            waveColor: 'grey',
+            waveColor: 'white',
             progressColor: 'black',
             cursorColor: 'black',
             hideScrollbar: true
