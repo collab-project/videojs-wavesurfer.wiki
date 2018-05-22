@@ -110,7 +110,7 @@ WaveSurfer.microphone = MicrophonePlugin;
 import Wavesurfer from '../node_modules/videojs-wavesurfer/dist/videojs.wavesurfer.js';
 
 var player;
-const vidId = 'myAudio';
+const elementId = 'myAudio';
 const playerOptions = {
     controls: true,
     autoplay: true,
@@ -135,8 +135,8 @@ const playerOptions = {
 // wait till DOM is ready
 document.addEventListener('DOMContentLoaded', function() {
     // create player
-    player = videojs(vidId, playerOptions, function() {
-        console.log('player ready! id:', vidId);
+    player = videojs(elementId, playerOptions, function() {
+        console.log('player ready! id:', elementId);
     });
 });
 ```
