@@ -99,6 +99,13 @@ Next create `src/app.js`:
 import videojs from 'video.js';
 import WaveSurfer from 'wavesurfer.js';
 
+/*
+// these imports are only needed when you're using 'live' mode
+
+import MicrophonePlugin from 'wavesurfer.js/dist/plugin/wavesurfer.microphone.js';
+WaveSurfer.microphone = MicrophonePlugin;
+*/
+
 // register plugin
 import Wavesurfer from '../node_modules/videojs-wavesurfer/dist/videojs.wavesurfer.js';
 
