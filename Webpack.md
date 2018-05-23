@@ -109,7 +109,7 @@ WaveSurfer.microphone = MicrophonePlugin;
 */
 
 // register videojs-wavesurfer plugin with this import
-import Wavesurfer from '../node_modules/videojs-wavesurfer/dist/videojs.wavesurfer.js';
+import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
 
 var player;
 const elementId = 'myAudio';
