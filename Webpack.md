@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', function() {
 Run example
 -----------
 
-Download an example media file from https://github.com/collab-project/videojs-wavesurfer/raw/master/examples/media/hal.wav and place it in `/tmp/webpack-test/`.
+Download the [example hal.wav](https://github.com/collab-project/videojs-wavesurfer/raw/master/examples/media/hal.wav) and place it in the root directory (`/tmp/webpack-test/` in this case).
 
 Start the webpack development server:
 
