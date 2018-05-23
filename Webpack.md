@@ -108,7 +108,7 @@ import MicrophonePlugin from 'wavesurfer.js/dist/plugin/wavesurfer.microphone.js
 WaveSurfer.microphone = MicrophonePlugin;
 */
 
-// register plugin
+// register videojs-wavesurfer plugin with this import
 import Wavesurfer from '../node_modules/videojs-wavesurfer/dist/videojs.wavesurfer.js';
 
 var player;
