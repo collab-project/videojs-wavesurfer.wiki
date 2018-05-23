@@ -82,7 +82,7 @@ And create `src/index.html` containing:
       <style>
       /* change player background color */
       #myAudio {
-          background-color: #1a535c;
+          background-color: #3DB9CC;
       }
       </style>
   </head>
