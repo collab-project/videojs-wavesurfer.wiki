@@ -83,7 +83,7 @@ And create `src/index.html` containing:
       <style>
       /* change player background color */
       #myAudio {
-          background-color: #3DB9CC;
+          background-color: #FFFFB5;
       }
       </style>
   </head>
@@ -126,7 +126,7 @@ const playerOptions = {
             src: '/hal.wav',
             msDisplayMax: 10,
             debug: true,
-            waveColor: 'white',
+            waveColor: '#4A4A22',
             progressColor: 'black',
             cursorColor: 'black',
             hideScrollbar: true
