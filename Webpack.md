@@ -28,19 +28,20 @@ Create the webpack config file called `webpack.config.js`:
 ```javascript
 const path = require('path');
 const webpack = require('webpack');
+const basePath = path.resolve(__dirname);
 
 module.exports = {
-    context: path.resolve(__dirname, 'src'),
+    context: path.join(basePath, 'src'),
     entry: {
         app: './app.js'
     },
     output: {
-        path: path.resolve(__dirname, 'dist'),
+        path: path.join(basePath, 'dist'),
         filename: '[name].bundle.js',
         publicPath: '/dist'
     },
     devServer: {
-        contentBase: path.resolve(__dirname),
+        contentBase: basePath,
         watchContentBase: true
     },
     resolve: {
@@ -72,7 +73,7 @@ And create `src/index.html` containing:
 <html lang="en">
   <head>
       <meta charset="utf-8">
-      <title>Webpack example</title>
+      <title>Webpack videojs-wavesurfer example</title>
 
       <link href="/node_modules/video.js/dist/video-js.min.css" rel="stylesheet">
       <link href="/node_modules/videojs-wavesurfer/dist/css/videojs.wavesurfer.css" rel="stylesheet">
@@ -114,7 +115,7 @@ var player;
 const elementId = 'myAudio';
 const playerOptions = {
     controls: true,
-    autoplay: true,
+    autoplay: false,
     fluid: false,
     loop: false,
     width: 600,
@@ -145,9 +146,9 @@ document.addEventListener('DOMContentLoaded', function() {
 Run example
 -----------
 
-Download an example media file from https://github.com/collab-project/videojs-wavesurfer/raw/master/examples/media/hal.wav
+Download an example media file from https://github.com/collab-project/videojs-wavesurfer/raw/master/examples/media/hal.wav and place it in `/tmp/webpack-test/`.
 
-Start the webpack-dev-server:
+Start the webpack development server:
 
 ```
 ./node_modules/.bin/webpack-dev-server --mode=development
