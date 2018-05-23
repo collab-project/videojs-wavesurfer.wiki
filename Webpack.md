@@ -121,7 +121,7 @@ const playerOptions = {
     width: 600,
     height: 300,
     plugins: {
-        // enable videojs-wavesurfer plugin
+        // configure videojs-wavesurfer plugin
         wavesurfer: {
             src: '/hal.wav',
             msDisplayMax: 10,
