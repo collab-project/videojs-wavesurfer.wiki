@@ -102,8 +102,8 @@ import videojs from 'video.js';
 import WaveSurfer from 'wavesurfer.js';
 
 /*
-// this is only required when you're using the videojs-wavesurfer 'live' mode
-// with the microphone plugin
+// the following is only required when using the
+// videojs-wavesurfer 'live' mode with the microphone plugin
 import MicrophonePlugin from 'wavesurfer.js/dist/plugin/wavesurfer.microphone.js';
 WaveSurfer.microphone = MicrophonePlugin;
 */
