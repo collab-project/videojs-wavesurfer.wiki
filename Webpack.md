@@ -139,6 +139,15 @@ document.addEventListener('DOMContentLoaded', function() {
     // create player
     player = videojs(elementId, playerOptions, function() {
         console.log('player ready! id:', elementId);
+        // print version information at startup
+        var msg = 'Using video.js ' + videojs.VERSION +
+            ' with videojs-wavesurfer ' + videojs.getPluginVersion('wavesurfer');
+        videojs.log(msg);
+    });
+
+    // error handling
+    player.on('error', function(error) {
+        console.warn('ERROR:', error);
     });
 });
 ```
