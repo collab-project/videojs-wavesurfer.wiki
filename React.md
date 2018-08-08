@@ -157,4 +157,6 @@ alias: {
 
 ## Run
 
+Download the [example hal.wav](https://github.com/collab-project/videojs-wavesurfer/raw/master/examples/media/hal.wav) and place it in the `public` directory (`/tmp/audio-app/public/` in this case).
+
 Now run `npm start` and visit http://localhost:3000 to try the example application.
