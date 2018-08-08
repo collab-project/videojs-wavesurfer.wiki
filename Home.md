@@ -3,4 +3,5 @@ Welcome to the videojs-wavesurfer wiki!
 Contents
 --------
 
-- [[Webpack]] - Using webpack with videojs-wavesurfer
+- [[React]] - Using React and videojs-wavesurfer
+- [[Webpack]] - Using webpack and videojs-wavesurfer
