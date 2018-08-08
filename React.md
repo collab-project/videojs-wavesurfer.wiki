@@ -56,7 +56,7 @@ import React, { Component } from 'react';
 
 import './App.css';
 import 'video.js/dist/video-js.css';
-import 'videojs-wavesurfer/dist/css/videojs.record.css';
+import 'videojs-wavesurfer/dist/css/videojs.wavesurfer.css';
 
 import videojs from 'video.js';
 import WaveSurfer from 'wavesurfer.js';
