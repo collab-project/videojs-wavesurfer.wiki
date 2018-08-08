@@ -71,9 +71,6 @@ WaveSurfer.microphone = MicrophonePlugin;
 // register videojs-wavesurfer plugin with this import
 import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
 
-// register videojs-wavesurfer plugin with this import
-import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
-
 class App extends Component {
     componentDidMount() {
         // instantiate Video.js
