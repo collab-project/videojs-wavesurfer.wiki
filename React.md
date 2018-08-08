@@ -33,7 +33,7 @@ const videoJsOptions = {
     fluid: false,
     plugins: {
         wavesurfer: {
-            src: '../media/hal.wav',
+            src: 'hal.wav',
             msDisplayMax: 10,
             debug: true,
             waveColor: 'white',
