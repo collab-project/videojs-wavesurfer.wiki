@@ -59,14 +59,17 @@ import 'video.js/dist/video-js.css';
 import 'videojs-wavesurfer/dist/css/videojs.record.css';
 
 import videojs from 'video.js';
+import WaveSurfer from 'wavesurfer.js';
 
 /*
-// the following imports are only needed when you're recording
-// audio-only using the videojs-wavesurfer plugin
-import WaveSurfer from 'wavesurfer.js';
+// the following import is only needed when you're using 
+// the microphone plugin     
 import MicrophonePlugin from 'wavesurfer.js/dist/plugin/wavesurfer.microphone.js';
 WaveSurfer.microphone = MicrophonePlugin;
 */
+
+// register videojs-wavesurfer plugin with this import
+import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
 
 // register videojs-wavesurfer plugin with this import
 import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
