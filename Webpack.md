@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // print version information at startup
         var msg = 'Using video.js ' + videojs.VERSION +
             ' with videojs-wavesurfer ' + videojs.getPluginVersion('wavesurfer') +
-            ' and wavesurfer.js ' + Wavesurfer.VERSION;
+            ' and wavesurfer.js ' + WaveSurfer.VERSION;
         videojs.log(msg);
     });
 
