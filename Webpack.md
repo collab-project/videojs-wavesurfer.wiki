@@ -8,22 +8,22 @@ Setup
 
 Let's create a simple project in a directory (`/tmp/webpack-test` in this case):
 
-```
+```console
 cd /tmp
 mkdir webpack-test
 cd webpack-test
 ```
 
 Now install `webpack` and `videojs-wavesurfer` using npm:
-```
-npm install webpack webpack-dev-server webpack-cli
+```console
+npm install webpack webpack-dev-server webpack-cli --save-dev
 npm install videojs-wavesurfer
 ```
 
 Webpack config
 --------------
 
-Create the webpack config file called `webpack.config.js`:
+Create the Webpack config file called `webpack.config.js`:
 
 ```javascript
 const path = require('path');
@@ -62,7 +62,7 @@ Sample project
 --------------
 
 Create the `src` directory:
-```
+```console
 mkdir src
 ```
 
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // print version information at startup
         var msg = 'Using video.js ' + videojs.VERSION +
             ' with videojs-wavesurfer ' + videojs.getPluginVersion('wavesurfer') +
-            ' and wavesurfer.js ' + WaveSurfer.VERSION;
+            ' and wavesurfer.js ' + Wavesurfer.VERSION;
         videojs.log(msg);
     });
 
@@ -166,7 +166,7 @@ Run example
 
 Download the [example hal.wav](https://github.com/collab-project/videojs-wavesurfer/raw/master/examples/media/hal.wav) and place it in the root directory (`/tmp/webpack-test/` in this case).
 
-Start the webpack development server:
+Start the Webpack development server:
 
 ```
 ./node_modules/.bin/webpack-dev-server --mode=development
