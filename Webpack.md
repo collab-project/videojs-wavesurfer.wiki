@@ -141,7 +141,8 @@ document.addEventListener('DOMContentLoaded', function() {
         console.log('player ready! id:', elementId);
         // print version information at startup
         var msg = 'Using video.js ' + videojs.VERSION +
-            ' with videojs-wavesurfer ' + videojs.getPluginVersion('wavesurfer');
+            ' with videojs-wavesurfer ' + videojs.getPluginVersion('wavesurfer') +
+            ' and wavesurfer.js ' + WaveSurfer.VERSION;
         videojs.log(msg);
     });
 
@@ -154,8 +155,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // error handling
-    player.on('error', function(error) {
-        console.warn('ERROR:', error);
+    player.on('error', function(element, error) {
+        console.error('ERROR:', error);
     });
 });
 ```
