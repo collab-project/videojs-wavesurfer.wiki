@@ -1,18 +1,24 @@
-This page shows how to get started with [React](https://reactjs.org) and videojs-wavesurfer using the [create-react-app](https://github.com/facebook/create-react-app).
+This page shows how to get started with [React](https://reactjs.org) and videojs-wavesurfer using [create-react-app](https://github.com/facebook/create-react-app).
 
 ## Installation
 
-Create an example application called `audio-app`:
+Create an example React application called `audio-app`:
 
-```
+```console
 npx create-react-app audio-app
 ```
 
 Install videojs-wavesurfer:
 
-```
+```console
 cd audio-app
 npm install --save videojs-wavesurfer
+```
+
+Install [react-app-wired](https://github.com/timarney/react-app-rewired) that we'll use to configure Webpack:
+
+```console
+npm install react-app-rewired --save-dev
 ```
 
 ## Application
@@ -24,7 +30,7 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import './index.css';
 import App from './App';
-import registerServiceWorker from './registerServiceWorker';
+import * as serviceWorker from './serviceWorker';
 
 const videoJsOptions = {
     controls: true,
@@ -36,7 +42,7 @@ const videoJsOptions = {
             src: 'hal.wav',
             msDisplayMax: 10,
             debug: true,
-            waveColor: 'white',
+            waveColor: '#163b5b',
             progressColor: 'black',
             cursorColor: 'black',
             hideScrollbar: true
@@ -45,7 +51,11 @@ const videoJsOptions = {
 };
 
 ReactDOM.render(<App { ...videoJsOptions }/>, document.getElementById('root'));
-registerServiceWorker();
+
+// If you want your app to work offline and load faster, you can change
+// unregister() to register() below. Note this comes with some pitfalls.
+// Learn more about service workers: http://bit.ly/CRA-PWA
+serviceWorker.unregister();
 ```
 
 Edit `src/App.js`:
@@ -55,20 +65,23 @@ Edit `src/App.js`:
 import React, { Component } from 'react';
 
 import './App.css';
-import 'video.js/dist/video-js.css';
-import 'videojs-wavesurfer/dist/css/videojs.wavesurfer.css';
 
+import 'video.js/dist/video-js.css';
 import videojs from 'video.js';
+
 import WaveSurfer from 'wavesurfer.js';
 
 /*
-// the following import is only needed when you're using 
-// the microphone plugin     
+// the following imports are only needed when you're using 
+// the microphone plugin
+import 'webrtc-adapter';
+
 import MicrophonePlugin from 'wavesurfer.js/dist/plugin/wavesurfer.microphone.js';
 WaveSurfer.microphone = MicrophonePlugin;
 */
 
 // register videojs-wavesurfer plugin with this import
+import 'videojs-wavesurfer/dist/css/videojs.wavesurfer.css';
 import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
 
 class App extends Component {
@@ -77,7 +90,8 @@ class App extends Component {
         this.player = videojs(this.audioNode, this.props, () => {
             // print version information at startup
             var version_info = 'Using video.js ' + videojs.VERSION +
-                ' with videojs-wavesurfer ' + videojs.getPluginVersion('wavesurfer');
+                ' with videojs-wavesurfer ' + videojs.getPluginVersion('wavesurfer') +
+                ' and wavesurfer.js ' + WaveSurfer.VERSION;
             videojs.log(version_info);
         });
 
@@ -91,7 +105,7 @@ class App extends Component {
 
         // error handling
         this.player.on('error', (element, error) => {
-            console.warn(error);
+            console.error(error);
         });
     }
 
@@ -124,32 +138,39 @@ Add this to `src/index.css`:
 
 ## Webpack configuration
 
-Eject the app (once):
-
-```
-npm run eject
-```
-
-Now adjust the webpack config: edit `config/webpack.config.dev.js`:
-
-- add the following to the `plugins` array at the bottom of the file:
+Create a `config-overrides.js` file in the root directory:
 
 ```javascript
-new webpack.ProvidePlugin({
-      videojs: 'video.js/dist/video.cjs.js'
-}),
+const webpack = require("webpack");
+
+module.exports = function override(config, env) {
+  // Extend the config to work with the videojs-wavesurfer project without ejecting create react app.
+  // Reference: https://github.com/collab-project/videojs-wavesurfer/wiki/React
+  const videojsPlugin = new webpack.ProvidePlugin({
+    videojs: "video.js/dist/video.cjs.js"
+  });
+  const videojsAlias = {
+    videojs: "video.js",
+    WaveSurfer: "wavesurfer.js"
+  };
+  config.resolve.alias = { ...config.resolve.alias, ...videojsAlias };
+  config.plugins.push(videojsPlugin);
+  return config;
+};
 ```
-- the `alias` section should look like this:
 
-```javascript
-alias: {
-    videojs: 'video.js',
-    WaveSurfer: 'wavesurfer.js',
+'Flip' the existing calls to `react-scripts` in the `scripts` section of `package.json` for start, build and test:
 
-    // Support React Native Web
-    // https://www.smashingmagazine.com/2016/08/a-glimpse-into-the-future-with-react-native-for-web/
-    'react-native': 'react-native-web',
-},
+```diff
+  "scripts": {
+-   "start": "react-scripts start",
++   "start": "react-app-rewired start",
+-   "build": "react-scripts build",
++   "build": "react-app-rewired build",
+-   "test": "react-scripts test --env=jsdom",
++   "test": "react-app-rewired test --env=jsdom",
+    "eject": "react-scripts eject"
+}
 ```
 
 ## Run
