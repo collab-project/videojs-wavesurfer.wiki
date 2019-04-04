@@ -1,7 +1,7 @@
 Webpack
 =======
 
-This document describes how to setup webpack with videojs-wavesurfer.
+This document describes how to setup Webpack with videojs-wavesurfer.
 
 Setup
 -----
@@ -16,7 +16,7 @@ cd webpack-test
 
 Now install `webpack` and `videojs-wavesurfer` using npm:
 ```console
-npm install webpack webpack-dev-server webpack-cli --save-dev
+npm install webpack webpack-dev-server webpack-cli css-loader style-loader -D
 npm install videojs-wavesurfer
 ```
 
@@ -54,7 +54,13 @@ module.exports = {
         new webpack.ProvidePlugin({
             videojs: 'video.js/dist/video.cjs.js'
         })
-    ]
+    ],
+    module: {
+        rules: [{
+            test: /\.css$/,
+            use: ['style-loader', 'css-loader'],
+        }]
+    }
 };
 ```
 
@@ -74,9 +80,6 @@ And create `src/index.html` containing:
   <head>
       <meta charset="utf-8">
       <title>Webpack videojs-wavesurfer example</title>
-
-      <link href="/node_modules/video.js/dist/video-js.min.css" rel="stylesheet">
-      <link href="/node_modules/videojs-wavesurfer/dist/css/videojs.wavesurfer.css" rel="stylesheet">
 
       <script src="/dist/app.bundle.js" type="text/javascript"></script>
 
@@ -98,17 +101,20 @@ And create `src/index.html` containing:
 Next create `src/app.js`:
 
 ```javascript
+import video_css from 'video.js/dist/video-js.min.css';
 import videojs from 'video.js';
 import WaveSurfer from 'wavesurfer.js';
 
 /*
-// the following is only required when using the
+// the following imports are only required when using the
 // videojs-wavesurfer 'live' mode with the microphone plugin
+import 'webrtc-adapter';
 import MicrophonePlugin from 'wavesurfer.js/dist/plugin/wavesurfer.microphone.js';
 WaveSurfer.microphone = MicrophonePlugin;
 */
 
-// register videojs-wavesurfer plugin with this import
+// register videojs-wavesurfer plugin
+import wavesurfer_css from 'videojs-wavesurfer/dist/css/videojs.wavesurfer.css';
 import Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
 
 var player;
