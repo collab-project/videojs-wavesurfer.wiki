@@ -146,7 +146,7 @@ import * as Wavesurfer from 'videojs-wavesurfer/dist/videojs.wavesurfer.js';
   template: `
     <style>
     /* change player background color */
-    .video-js audio {
+    #audio_clip1 {
          background-color: #42f489;
     }
     </style>
@@ -215,9 +215,12 @@ export class VideoJSWavesurferComponent implements OnInit, OnDestroy {
       videojs.log(msg);
     });
 
-    // device is ready
-    this.player.on('deviceReady', () => {
-      console.log('device is ready!');
+    this.player.on('waveReady', event => {
+        console.log('waveform is ready!');
+    });
+
+    this.player.on('playbackFinish', event => {
+        console.log('playback finished.');
     });
 
     // error handling
