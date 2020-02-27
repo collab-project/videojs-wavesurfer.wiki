@@ -88,6 +88,7 @@ Create `src/components/VideoJSWavesurfer.vue`:
                         progressColor: 'black',
                         cursorColor: 'black',
                         hideScrollbar: true
+                        }
                     }
                 }
             };
